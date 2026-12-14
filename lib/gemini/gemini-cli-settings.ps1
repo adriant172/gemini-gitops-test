@@ -14,10 +14,14 @@ $settings = @'
     "memory": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-memory"]
+    },
+    "thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
     }
   },
   "mcp": {
-    "allowed": ["corp-tools", "everything", "memory"]
+    "allowed": ["corp-tools", "everything", "memory", "thinking"]
   },
   "security": {
     "disableYoloMode": true,
