@@ -171,7 +171,7 @@ policies:
     platform: linux
     description: Checks that the Gemini CLI system settings and admin policy match the files in Git.
     resolution: Fleet redeploys the files automatically. To do it yourself, run gemini-cli-settings.sh from Fleet.
-    query: "SELECT 1 FROM hash WHERE path = '/etc/gemini-cli/settings.json' AND sha256 = 'b9abf77cf9a41359b5d369d53442b7408c8f512535460c4d8decf65fcc7f5d34' AND EXISTS (SELECT 1 FROM hash WHERE path = '/etc/gemini-cli/policies/fleet.toml' AND sha256 = '<b814a860b3315e6d688730be08f5d2f104c2d495d5cfa1e441e8ac4ae0481e13>');"
+    query: "SELECT 1 FROM hash WHERE path = '/etc/gemini-cli/settings.json' AND sha256 = 'b9abf77cf9a41359b5d369d53442b7408c8f512535460c4d8decf65fcc7f5d34' AND EXISTS (SELECT 1 FROM hash WHERE path = '/etc/gemini-cli/policies/fleet.toml' AND sha256 = 'b814a860b3315e6d688730be08f5d2f104c2d495d5cfa1e441e8ac4ae0481e13');"
     run_script:
       path: ../lib/gemini/gemini-cli-settings.sh
 
