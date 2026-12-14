@@ -29,9 +29,6 @@ name: "💻 Workstations"
 #     host_expiry_window: 30 # days
 
 controls:
-  scripts:
-       - path: ../lib/gemini/gemini-cli-settings.sh
-       - path: ../lib/gemini/gemini-cli-settings.ps1
   setup_experience:
     ###########################################################
     # Configure the macOS setup experience
@@ -134,6 +131,8 @@ controls:
     - paths: ../platforms/macos/scripts/*.sh
     - paths: ../platforms/windows/scripts/*.ps1
     - paths: ../platforms/linux/scripts/*.sh
+    - path: ../lib/gemini/gemini-cli-settings.sh
+    - path: ../lib/gemini/gemini-cli-settings.ps1
 
 ###########################################################
 # Reports
