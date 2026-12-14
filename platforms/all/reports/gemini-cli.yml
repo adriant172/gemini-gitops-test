@@ -1,0 +1,21 @@
+- name: Gemini CLI installs
+  description: Lists Gemini CLI installs, with their risk flags.
+  query: "SELECT username, version, source AS install_method, running, risk_flags, path FROM ai_tools WHERE type = 'agents' AND name = 'gemini-cli';"
+  platform: darwin,windows,linux
+  interval: 3600
+  observer_can_run: false
+  automations_enabled: false
+- name: Gemini CLI MCP servers
+  description: Lists MCP servers defined in each user's Gemini CLI settings.
+  query: "SELECT path, substr(parent, 12) AS server, key, value FROM parse_json WHERE path IN (SELECT directory || '/.gemini/settings.json' FROM users) AND parent LIKE 'mcpServers/%' AND parent NOT LIKE 'mcpServers/%/%' AND key IN ('command', 'url', 'httpUrl');"
+  platform: darwin,windows,linux
+  interval: 86400
+  observer_can_run: false
+  automations_enabled: false
+- name: Gemini CLI sign-ins
+  description: Lists the account or sign-in method each user's Gemini CLI sessions use.
+  query: "SELECT username, account_identifier, MAX(ended_at) AS last_active FROM ai_agent_sessions WHERE agent = 'gemini_cli' GROUP BY username, account_identifier;"
+  platform: darwin,windows,linux
+  interval: 86400
+  observer_can_run: false
+  automations_enabled: false
