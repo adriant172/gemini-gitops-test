@@ -41,6 +41,8 @@ jobs:
         with:
           # Run GitOps in dry-run mode for pull requests.
           dry-run-only: ${{ github.event_name == 'pull_request' && 'true' || 'false' }}
+          # Keep fleets that aren't in this repo (sandbox testing).
+          delete-other-fleets: 'false'
 
         # These environment variables can be set as repository secrets,
         # alongside any other environment variables mentioned in your .yml files.
